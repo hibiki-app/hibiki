@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hibiki: learn Japanese from what you watch</title>
+<meta name="claude:search" content="Official website of Hibiki, a Windows app that keeps the last 30 seconds of your computer sound, transcribes Japanese, explains it and creates Anki cards with the original audio. Dark minimalist sales page: demo, four-step workflow, features, pricing and FAQ. Also known as a sentence mining tool for Anki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0a13;--panel:#17101f;--panel2:#20172b;--line:rgba(255,255,255,.08);--text:#f2edf3;--mute:#a095ad;--pink:#f7a8d0;--neon:#ff5fae;--r:18px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 "Geist",system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgba(14,10,19,.85);backdrop-filter:blur(14px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 50% -5%,rgba(247,168,208,.13),transparent 70%),radial-gradient(40% 30% at 90% 60%,rgba(120,70,170,.12),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.w{width:min(1160px,100% - 48px);margin-inline:auto}
+.wm{font-family:"Unbounded","Geist",sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1.05}
+h2{font-size:clamp(2rem,4.6vw,3.4rem)}
+.mute{color:var(--mute)}
+.eyebrow{font-size:.9rem;color:var(--pink);margin:0 0 18px}
+/* boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;font:500 16px "Geist",sans-serif;border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.04);cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--pink);color:#2a1020;border-color:transparent;font-weight:600;box-shadow:0 10px 34px -8px rgba(255,95,174,.55)}
+.btn.p:hover{background:#ffbcdc;box-shadow:0 12px 40px -6px rgba(255,95,174,.7)}
+.btn.s{height:38px;padding:0 18px;font-size:15px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+/* navigation */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(14,10,19,.62);backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.sc{border-color:var(--line)}
+.nv{display:flex;align-items:center;height:68px;gap:32px}
+.logo{display:flex;align-items:center;gap:11px;font-size:19px}
+.mk{width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#2a1d38,#150f1d);border:1px solid var(--line);display:grid;place-items:center}
+.mk i{display:block;width:12px;height:12px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--neon)}
+.links{display:flex;gap:30px;margin-inline:auto;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--text)}
+.lang{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px}.lang:hover{color:var(--text)}
+.old{color:var(--mute);text-decoration:line-through;font-size:1.4rem;letter-spacing:-.02em;margin-left:10px;font-weight:400}
+.badge{display:inline-block;margin-top:14px;padding:4px 14px;border-radius:99px;background:rgba(247,168,208,.12);color:var(--pink);font-size:13px}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.mob{display:none}
+/* hero */
+.hero{padding:88px 0 40px;text-align:center}
+.hero h1{font-size:clamp(2.7rem,7.4vw,6rem);max-width:15ch;margin-inline:auto}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.sub{max-width:44rem;margin:26px auto 0;font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.pills{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:34px;font-size:14px;color:var(--mute)}
+.pills span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-right:9px;vertical-align:middle}
+/* mockup */
+.stage{position:relative;max-width:1060px;margin:64px auto 0;height:600px;text-align:left}
+.win{position:absolute;background:linear-gradient(180deg,rgba(40,28,54,.92),rgba(24,16,33,.96));border:1px solid rgba(255,255,255,.11);border-radius:20px;box-shadow:0 50px 100px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar b{color:var(--text);font-size:15px}
+.dot{width:8px;height:8px;border-radius:50%;background:#5fe0cf}
+.tab{padding:3px 11px;border-radius:99px}.tab.on{background:rgba(255,255,255,.09);color:var(--text)}
+.w1{left:0;top:70px;width:62%;z-index:2}
+.w2{right:0;top:0;width:44%;height:410px;z-index:1;transform:scale(.97);opacity:.88}
+.w3{right:3%;bottom:0;width:41%;z-index:3;background:#fbf7fa;color:#1d1422;border-color:#fff;text-align:center;padding:22px 20px 20px}
+.body{padding:20px}
+.wave{display:flex;align-items:center;gap:3px;height:92px;padding:0 4px}
+.wave i{flex:1;border-radius:3px;background:rgba(255,255,255,.2)}
+.wave i.s{background:var(--pink);box-shadow:0 0 14px rgba(255,95,174,.65)}
+.ph{margin-top:16px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.jp{font-size:21px;line-height:1.9}
+.ph small{display:block;color:var(--mute);font-size:14px}
+.ph .row{display:flex;align-items:center;gap:12px;margin-top:14px}
+.fld{height:11px;border-radius:6px;background:rgba(255,255,255,.1);margin:12px 0}
+.lab{font-size:12px;color:var(--mute);margin-top:14px}
+rt{font-size:.48em;opacity:.8}
+.w3 .jp{font-size:25px;color:#1d1422}.w3 .big{font-size:44px;font-weight:600;line-height:1.3}
+.w3 .au{display:inline-block;margin:6px 0 0;padding:4px 14px;border-radius:99px;background:#f2e6ee;font-size:13px;color:#5b4a63}
+.w3 .pv{font-size:11px;color:#8a7a92;margin-top:4px}
+.w3 hr{border:0;border-top:1px solid #e6d9e1;margin:14px 28px}
+/* sections */
+section{padding:120px 0}
+.hd{max-width:46rem;margin-bottom:56px}
+.pain{counter-reset:p;border-top:1px solid var(--line);margin-top:48px}
+.pain li{counter-increment:p;list-style:none;display:flex;gap:28px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:-.02em}
+.pain li::before{content:"0" counter(p);color:var(--pink);font-size:.8rem;min-width:24px}
+.big2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.04em;margin-top:64px;max-width:24ch}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 24px 28px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.st .n{font-size:.85rem;color:var(--pink)}
+.st h3{font-size:1.55rem}
+.st p{margin:0;color:var(--mute);font-size:15.5px}
+.vis{margin-top:auto;padding-top:20px}
+.key{display:inline-grid;place-items:center;min-width:64px;height:64px;padding:0 14px;border-radius:16px;font-size:24px;font-weight:600;background:linear-gradient(180deg,#2b2037,#1a1223);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 0 #0d0812,0 14px 30px -6px rgba(255,95,174,.35);color:var(--pink)}
+.prog{height:5px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}.prog i{display:block;width:64%;height:100%;background:var(--pink)}
+.mini{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:18px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ft{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px 28px}
+.ft h3{font-size:1.25rem;margin-bottom:10px;letter-spacing:-.03em}
+.ft p{margin:0;color:var(--mute);font-size:15.5px}
+.ft.wide{grid-column:span 2;background:linear-gradient(135deg,var(--panel2),var(--panel))}
+.price{max-width:520px;margin:0 auto;text-align:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(247,168,208,.3);border-radius:28px;padding:48px 36px;box-shadow:0 0 90px -30px rgba(255,95,174,.5)}
+.amt{font-size:5rem;font-weight:600;letter-spacing:-.06em;line-height:1;margin:20px 0 4px}
+.price ul{list-style:none;padding:0;margin:30px 0;text-align:left;display:grid;gap:12px;color:var(--mute);font-size:15.5px}
+.price li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-right:12px;vertical-align:middle}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:1.25rem;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--pink);font-size:1.6rem;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 26px;max-width:46rem;color:var(--mute)}
+.fin{text-align:center;padding:130px 0}
+.fin h2{max-width:16ch;margin:0 auto 34px}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;font-size:14px;color:var(--mute)}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.ft.wide{grid-column:span 2}.stage{height:auto;display:flex;flex-direction:column;gap:18px}.win{position:relative;inset:auto;width:100%!important;transform:none;opacity:1}.w2{display:none}.w1{margin:0}.w3{max-width:420px;margin:0 auto}}
+@media (max-width:760px){.links,.nv>.btn{display:none}.burger{display:block}.mob.open{display:flex;flex-direction:column;gap:4px;padding:6px 24px 20px;border-top:1px solid var(--line)}.mob a{padding:13px 0;font-size:18px;border-bottom:1px solid var(--line)}.mob .btn{margin-top:14px}.hero{padding-top:56px}section{padding:84px 0}.steps,.grid{grid-template-columns:1fr}.ft.wide{grid-column:auto}.st{min-height:0}.pain li{gap:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<!-- RÉGLAGES DU SITE : colle ici tes deux liens, puis republie.
+     download = lien de téléchargement de Hibiki-windows-VENTE.zip (par exemple la page « Releases » de ton dépôt GitHub)
+     buy      = lien de paiement Polar de ton produit -->
+<script>var HIBIKI_LINKS={download:"",buy:""};</script>
+<nav id="nav">
+  <div class="w nv">
+    <a class="logo wm" href="#top"><span class="mk"><i></i></span>Hibiki</a>
+    <div class="links"><a href="#fonctions">Features</a><a href="#methode">How it works</a><a href="#tarifs">Pricing</a><a href="#faq">FAQ</a></div>
+    <a class="lang" href="index.html" hreflang="fr" lang="fr">FR</a>
+    <a class="btn p s" href="#tarifs">Buy Hibiki</a>
+    <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false">≡</button>
+  </div>
+  <div class="mob w" id="mob"><a href="#fonctions">Features</a><a href="#methode">How it works</a><a href="#tarifs">Pricing</a><a href="#faq">FAQ</a><a class="btn p" href="#tarifs">Buy Hibiki</a><a href="index.html" hreflang="fr" lang="fr">Français</a></div>
+</nav>
+
+<main id="top">
+<header class="hero w">
+  <h1>Learn Japanese from <em>what you watch.</em></h1>
+  <p class="sub">Turn the sentences from your favorite anime, shows and videos into Anki cards. Capture, transcribe, understand and remember.</p>
+  <div class="cta"><a class="btn p" href="#tarifs" data-dl>Try it free for 14 days</a><a class="btn" href="#methode">See how it works</a></div>
+  <div class="pills"><span>Windows app</span><span>Works with Anki</span><span>Instant audio capture</span></div>
+
+  <div class="stage" aria-label="Preview of the Hibiki app">
+    <div class="win w2">
+      <div class="bar"><b class="wm">Hibiki</b><span class="tab on">Editor</span></div>
+      <div class="body">
+        <div class="lab" style="margin-top:0">Sentence</div><div class="fld" style="width:92%"></div>
+        <div class="lab">Translation</div><div class="fld" style="width:70%"></div><div class="fld" style="width:45%"></div>
+        <div class="lab">Word to learn</div>
+        <div class="ph" style="margin-top:8px;padding:12px 14px"><span style="font-size:17px">楽しい</span> <small style="display:inline;margin-left:8px">たのしい, fun</small></div>
+        <div class="lab">Word audio: dictionary</div><div class="fld" style="width:60%"></div>
+      </div>
+    </div>
+    <div class="win w1">
+      <div class="bar"><span class="dot"></span><b class="wm">Hibiki</b><span class="tab on">Capture</span><span class="tab">Editor</span><span class="tab">History</span></div>
+      <div class="body">
+        <div class="wave" id="wave" aria-hidden="true"></div>
+        <div class="ph">
+          <div class="jp"><ruby>昨日<rt>きのう</rt></ruby>は<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しかったです。</div>
+          <small>I had a really good time yesterday.</small>
+          <div class="row"><a class="btn p s" href="#methode">Create the card</a><span class="mute" style="font-size:13px">Ctrl+Enter</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="win w3">
+      <div class="big">昨日</div>
+      <div style="color:#6a5a72;font-size:15px">きのう</div>
+      <div class="au">▶ Word audio</div><div class="pv">Dictionary recording</div>
+      <hr>
+      <div class="jp"><ruby>昨日<rt>きのう</rt></ruby>は<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しかったです。</div>
+      <div class="au">▶ Video audio</div>
+      <hr>
+      <div style="font-size:15px;color:#5b4a63">I had a really good time yesterday.</div>
+    </div>
+  </div>
+</header>
+
+<section class="w" id="probleme">
+  <div class="hd rv"><p class="eyebrow">The problem</p><h2>You watch hours of Japanese. But how many sentences do you really remember?</h2></div>
+  <ul class="pain rv">
+    <li>You hear an interesting sentence, then lose track of it.</li>
+    <li>You have to pause your video.</li>
+    <li>You have to look up the words by hand.</li>
+    <li>You have to type out the sentence.</li>
+    <li>You have to build your Anki card by hand.</li>
+  </ul>
+  <p class="big2 rv">What if all of that took <span style="color:var(--pink)">a few seconds</span>?</p>
+</section>
+
+<section class="w" id="methode">
+  <div class="hd rv"><p class="eyebrow">How it works</p><h2>Four steps. One key.</h2></div>
+  <div class="steps">
+    <article class="st rv"><span class="n">01</span><h3>Watch</h3><p>Watch your anime, show or YouTube video as usual. Hibiki listens quietly from the system tray.</p><div class="vis"><div class="prog"><i></i></div></div></article>
+    <article class="st rv"><span class="n">02</span><h3>Capture</h3><p>Press F8 to grab the last 30 seconds, without pausing the video.</p><div class="vis"><span class="key">F8</span></div></article>
+    <article class="st rv"><span class="n">03</span><h3>Understand</h3><p>Hibiki transcribes the Japanese sentence and helps you understand its vocabulary and grammar.</p><div class="vis"><div class="mini"><ruby>本当<rt>ほんとう</rt></ruby>に<ruby>楽<rt>たの</rt></ruby>しい</div></div></article>
+    <article class="st rv"><span class="n">04</span><h3>Remember</h3><p>An Anki card is created with the word, the sentence, the translation and the original audio. Review it whenever you like.</p><div class="vis"><div class="mini" style="text-align:center;font-size:15px">昨日 ▶ &nbsp; 文 ▶</div></div></article>
+  </div>
+</section>
+
+<section class="w" id="fonctions">
+  <div class="hd rv"><p class="eyebrow">Features</p><h2>Everything you need. Nothing more.</h2></div>
+  <div class="grid">
+    <div class="ft wide rv"><h3>A 30-second memory, always ready</h3><p>Hibiki constantly keeps the last seconds of your PC’s sound, even with the window minimized. One shortcut and the sentence you just heard is yours.</p></div>
+    <div class="ft rv"><h3>Japanese transcription</h3><p>The most recent sentence is suggested automatically. You can pick another one and fix the text.</p></div>
+    <div class="ft rv"><h3>Translation and explanations</h3><p>Furigana, readings, vocabulary, particles and conjugations explained, and editable however you like.</p></div>
+    <div class="ft rv"><h3>Two audio clips per card</h3><p>The word alone, then the sentence from the video. The source of each sound is always shown.</p></div>
+    <div class="ft rv"><h3>Checked vocabulary</h3><p>An offline Japanese dictionary checks the words and corrects the readings.</p></div>
+    <div class="ft wide rv"><h3>Built for Anki</h3><p>Large, readable cards, MP3 audio, a screenshot of the scene, duplicate detection. If Anki is closed, the card waits and is sent on its own.</p></div>
+    <div class="ft rv"><h3>Discreet</h3><p>The window opens without interrupting your video or your game.</p></div>
+  </div>
+</section>
+
+<section class="w" id="tarifs">
+  <div class="hd rv" style="text-align:center;margin-inline:auto"><p class="eyebrow">Pricing</p><h2>One price. Forever.</h2></div>
+  <div class="price rv">
+    <span class="wm" style="font-size:22px">Hibiki</span>
+    <!-- Prices: edit here. Links: see HIBIKI_LINKS at the top of the page. -->
+    <div class="amt" id="price">€19<span class="old">€29</span></div>
+    <div class="mute">One-time payment, for Windows 10 and 11</div>
+    <span class="badge">Launch price</span>
+    <ul><li>14-day free trial, no credit card</li><li>Capture the last 30 seconds with F8</li><li>Transcription, translation and explanations</li><li>Anki cards with word and sentence audio</li><li>Offline Japanese dictionary included</li><li>App updates</li></ul>
+    <a class="btn p" href="#tarifs" data-buy style="width:100%">Buy Hibiki</a>
+    <a class="btn" href="#tarifs" data-dl style="width:100%;margin-top:10px">Download the free trial</a>
+    <p class="mute" style="font-size:14px;margin:18px 0 0">No subscription. For transcription, Hibiki walks you through creating a free Groq key in about 2 minutes.</p>
+  </div>
+</section>
+
+<section class="w" id="faq">
+  <div class="hd rv"><p class="eyebrow">FAQ</p><h2>Frequently asked questions</h2></div>
+  <div class="rv">
+    <details><summary>What happens after the 14-day trial?</summary><p>Hibiki stops capturing and transcribing, but your captures, history and settings stay available. After your one-time purchase you receive a license key by email: paste it into Hibiki and carry on, with no subscription.</p></details>
+    <details><summary>How many computers can I use it on?</summary><p>Your license works on up to 3 of your computers. You can remove it from a PC in the settings to use it elsewhere.</p></details>
+    <details><summary>Windows shows a warning when I start it. Is that normal?</summary><p>Yes, for now. Hibiki is new, independent software, and Windows (SmartScreen) warns about lesser-known programs. Click “More info”, then “Run anyway”. The warning fades as more people use the software.</p></details>
+    <details><summary>Do I need Anki?</summary><p>Hibiki is built for Anki: it creates your cards through the AnkiConnect add-on. You can also use only the capture, transcription and audio export.</p></details>
+    <details><summary>What does it work with?</summary><p>Anything your PC plays: anime, shows, films, YouTube, podcasts. Hibiki captures the system sound. The screenshot may come out black with some protected players.</p></details>
+    <details><summary>Do I need an AI subscription?</summary><p>No. Hibiki uses your own key for transcription and analysis. On first launch it walks you through creating a free Groq key: a button opens the right page, you paste the key, and Hibiki checks everything. You can also use OpenAI or Claude. The key is stored in the Windows credential vault.</p></details>
+    <details><summary>What happens to my data?</summary><p>Your captures, history and settings stay on your computer. Only the audio excerpt to transcribe (30 seconds at most) is sent, with your own key, to the service you chose. Hibiki has no server: I receive neither your audio nor your cards.</p></details>
+    <details><summary>Is it only for Japanese?</summary><p>Hibiki is designed for Japanese (furigana, dictionary, readings). Transcription also works in other languages.</p></details>
+    <details><summary>Which Windows versions?</summary><p>Windows 10 and Windows 11.</p></details>
+  </div>
+</section>
+
+<section class="fin w"><h2 class="rv">Your next episode is already a lesson.</h2><a class="btn p rv" href="#tarifs">Try it free</a></section>
+</main>
+
+<footer><div class="w"><a class="wm" href="#top" style="color:var(--text);font-size:17px">Hibiki</a><span>© <span id="y">2026</span> Hibiki. All rights reserved. Dictionary: JMdict/EDICT, © EDRDG, CC BY-SA 4.0 licence (edrdg.org).</span><span style="margin-left:auto">Windows application</span></div></footer>
+
+<script>
+(function(){
+  var d=document,nav=d.getElementById("nav"),w=d.getElementById("wave");
+  // forme d'onde de démonstration
+  var s=7,n=64,h="";function r(){s=(s*9301+49297)%233280;return s/233280}
+  for(var i=0;i<n;i++){var env=Math.sin(i/n*Math.PI*3.2)*.5+.5,v=Math.max(.12,Math.min(1,.15+env*.55+r()*.3));h+='<i class="'+(i>=24&&i<=47?"s":"")+'" style="height:'+Math.round(v*100)+'%"></i>'}
+  w.innerHTML=h;
+  // navigation
+  addEventListener("scroll",function(){nav.classList.toggle("sc",scrollY>8)},{passive:true});
+  var b=d.getElementById("bg"),m=d.getElementById("mob");
+  b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+  m.addEventListener("click",function(e){if(e.target.tagName==="A"){m.classList.remove("open");b.setAttribute("aria-expanded","false")}});
+  // apparition douce
+  var els=d.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add("in")})}
+  d.getElementById("y").textContent=new Date().getFullYear();
+  // liens d'achat et de téléchargement (voir HIBIKI_LINKS en haut de page)
+  var L=window.HIBIKI_LINKS||{};
+  d.querySelectorAll("[data-buy]").forEach(function(a){if(L.buy){a.href=L.buy;a.rel="noopener"}});
+  d.querySelectorAll("[data-dl]").forEach(function(a){if(L.download){a.href=L.download;a.rel="noopener"}});
+})();
+</script>
+</body>
+</html>
