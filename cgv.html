@@ -158,10 +158,11 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
 <h3>2. Le logiciel</h3>
 <p>Hibiki est une application pour Windows 10 et 11. Elle garde les 30 dernières secondes du son de l’ordinateur, les transcrit, propose une traduction et des explications, et crée des cartes Anki. À savoir avant d’acheter :</p>
 <ul>
-<li>l’interface est en français ;</li>
-<li>au premier lancement, la reconnaissance vocale se télécharge (environ 900 Mo, 2 Go libres nécessaires pendant l’installation) ;</li>
-<li>l’audio de chaque mot est lu par la voix Windows de la langue étudiée (gratuite ; à ajouter dans les paramètres de Windows si elle manque) ;</li>
-<li>la traduction et les explications passent par un service d’IA tiers (par exemple Groq, OpenAI ou Anthropic) avec votre propre clé : ses conditions, ses quotas et ses tarifs ne dépendent pas de l’éditeur ;</li>
+<li>l’interface est en français ou en anglais ;</li>
+<li>au premier lancement, la reconnaissance vocale se télécharge automatiquement (environ 900 Mo, 2 Go libres nécessaires pendant l’installation) ;</li>
+<li>l’audio d’un mot vient d’un enregistrement libre de Wikimedia Commons quand il en existe un ; sinon de votre vidéo ou de la voix Windows de la langue étudiée (gratuite ; à ajouter dans les paramètres de Windows si elle manque) ;</li>
+<li>la précision varie d’une langue à l’autre ; les dictionnaires hors ligne couvrent le japonais et le chinois ;</li>
+<li>la traduction et les explications passent par un service d’IA tiers (Groq) avec votre propre clé : ses conditions, ses quotas et ses tarifs ne dépendent pas de l’éditeur ;</li>
 <li>la création de cartes demande Anki et son extension AnkiConnect, gratuits ;</li>
 <li>la reconnaissance de la voix, la lecture des sous-titres et la traduction peuvent se tromper : vérifiez avant d’apprendre.</li>
 </ul>
@@ -205,7 +206,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
 <p><strong>Statut :</strong> entrepreneur individuel (EI)<br><strong>SIRET :</strong> 934 964 511 00018 — immatriculé au Registre national des entreprises<br><strong>Adresse :</strong> 4 chemin de la Treille, 38220 Saint-Pierre-de-Mésage, France<br><strong>Téléphone :</strong> 06 50 25 69 85</p>
 <p><strong>Directeur de la publication :</strong> Nathan Gobbo</p>
 <p><strong>Hébergeur :</strong> GitHub, Inc. (GitHub Pages), 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis — +1 877 448 4820</p>
-<p><strong>Propriété intellectuelle :</strong> le nom Hibiki, le logo, les textes et le logiciel appartiennent à leur éditeur, hors composants tiers. Le dictionnaire japonais est JMdict/EDICT, © EDRDG (CC BY-SA 4.0) ; le dictionnaire chinois est CC-CEDICT, © MDBG et contributeurs (CC BY-SA 3.0). Les polices Geist et Unbounded sont sous SIL Open Font License 1.1.</p>
+<p><strong>Propriété intellectuelle :</strong> le nom Hibiki, le logo, les textes et le logiciel appartiennent à leur éditeur, hors composants tiers. Les dictionnaires japonais sont JMdict/EDICT et KANJIDIC2, © EDRDG (CC BY-SA 4.0), avec les accents de hauteur de Kanjium (CC BY-SA 4.0) ; les dictionnaires chinois sont CC-CEDICT, © MDBG et contributeurs, et CFDICT de Chine Informations (chine.in), sous CC BY-SA 3.0. Les enregistrements de mots viennent de Wikimedia Commons. Les polices Geist et Unbounded sont sous SIL Open Font License 1.1.</p>
 
 <h2 id="confidentialite">Politique de confidentialité</h2>
 <p><strong>Responsable du traitement :</strong> Nathan Gobbo — <a href="mailto:support.hibiki@gmail.com">support.hibiki@gmail.com</a></p>
@@ -216,9 +217,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}
 <h3>L’application</h3>
 <ul>
 <li>Vos captures, votre historique et vos réglages restent sur votre ordinateur. L’éditeur n’a pas de serveur et n’y a pas accès.</li>
-<li>La voix et les sous-titres sont traités sur votre ordinateur. La phrase à traduire, avec le titre de la fenêtre regardée et les phrases voisines, est envoyée au service d’IA que vous avez choisi, avec votre clé (rangée dans le coffre de Windows).</li>
+<li>La voix et les sous-titres sont traités sur votre ordinateur. La phrase à traduire, avec le titre de la fenêtre regardée et les phrases voisines, est envoyée au service d’IA Groq, avec votre clé (rangée dans le coffre de Windows).</li>
 <li>L’audio n’est envoyé à ce service que si vous choisissez la reconnaissance en ligne, ou si le moteur vocal n’est pas encore installé alors qu’une clé est saisie. Des images de l’écran ne sont envoyées que si vous l’autorisez.</li>
-<li>L’audio du mot est lu par la voix installée dans Windows, sur votre ordinateur : rien n’est envoyé.</li>
+<li>Pour l’audio du mot, Hibiki cherche un enregistrement sur Wikimedia Commons (Wikimedia Foundation) : le mot et votre adresse IP lui sont alors transmis. Cette recherche se désactive dans les réglages, onglet « Anki » ; l’audio vient alors de votre vidéo ou de la voix installée dans Windows, sans rien envoyer.</li>
+<li>Pour les mises à jour, Hibiki demande à GitHub (GitHub, Inc.), peu après son démarrage puis quelques fois par jour, s’il existe une nouvelle version : GitHub reçoit alors votre adresse IP et le numéro de votre version. La nouvelle version, signée par l’éditeur, s’installe toute seule ; l’installation automatique se désactive dans Réglages, Général (la vérification reste faite).</li>
 <li>Pour la licence, Hibiki envoie à Polar la clé et le nom de votre ordinateur à l’activation, puis la clé lors des vérifications.</li>
 <li>Le moteur vocal se télécharge depuis GitHub, qui reçoit votre adresse IP.</li>
 </ul>
