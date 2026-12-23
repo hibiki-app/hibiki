@@ -27,9 +27,10 @@
 <p>The sale is made by <strong>Polar Software, Inc.</strong> (3500 South DuPont Highway, Dover, DE 19901, USA), the authorised reseller and merchant of record. Polar takes the payment, applies taxes and issues the invoice under its <a href="https://polar.sh/legal/checkout-buyer-terms">buyer terms</a>. These terms cover the trial, the licence, support and the publisher’s commitments.</p>
 
 <h3>2. The software</h3>
-<p>Hibiki is an app for Windows 10 and 11, and for Linux in beta (.deb package for Ubuntu 22.04 or later and close distributions, or AppImage). There is no Mac version at this time. Hibiki keeps the last 30 seconds of your computer’s sound, transcribes them, offers a translation and explanations, and creates Anki cards. Before you buy:</p>
+<p>Hibiki is an app for Windows 10 and 11, and, in beta, for Mac (macOS 14.6 or later) and Linux (.deb package for Ubuntu 22.04 or later and close distributions, or AppImage). Hibiki keeps the last 30 seconds of your computer’s sound, transcribes them, offers a translation and explanations, and creates Anki cards. Before you buy:</p>
 <ul>
 <li>the app’s interface is in French or English;</li>
+<li>the Mac version has no synthetic voice and no automatic update. It is not certified by Apple: the first time, you have to allow it in System Settings. The picture is taken from the main screen at the moment of capture, and subtitles are read only from that picture; it has been tested less than the Windows version;</li>
 <li>the Linux version has no synthetic voice and no automatic update. Under Wayland, the capture key is enabled once, the system asks for permission to take screenshots, and subtitles are read only from the picture taken at the moment of capture; the Linux version has been tested less than the Windows version;</li>
 <li>on first launch the speech recognition downloads automatically (about 900 MB; 2 GB of free space needed during installation);</li>
 <li>word audio comes from a free Wikimedia Commons recording when one exists; otherwise from your video or, on Windows, from the voice of the language you study (free; add it in Windows settings if it is missing);</li>
@@ -89,10 +90,10 @@
 <h3>The app</h3>
 <ul>
 <li>Your captures, history and settings stay on your computer. The publisher has no server and no access to them.</li>
-<li>Speech and subtitles are processed on your computer. The sentence to translate, with the title of the window you are watching and the neighbouring sentences, is sent to the Groq AI service, with your key (stored in the Windows credential vault; on Linux, in Hibiki’s settings file, readable only by your account).</li>
+<li>Speech and subtitles are processed on your computer. The sentence to translate, with the title of the window you are watching and the neighbouring sentences, is sent to the Groq AI service, with your key (stored in the Windows credential vault or the Mac Keychain; on Linux, in Hibiki’s settings file, readable only by your account).</li>
 <li>Audio is sent to that service only if you choose online recognition, or if the speech engine is not installed yet and a key has been entered. Screen images are sent only if you allow it.</li>
 <li>For word audio, Hibiki looks for a recording on Wikimedia Commons (Wikimedia Foundation): the word and your IP address are then sent to it. This lookup can be turned off in the settings, “Anki” tab; the audio then comes from your video or, on Windows, from the installed voice, and nothing is sent.</li>
-<li>For updates, Hibiki asks GitHub (GitHub, Inc.), shortly after starting and then a few times a day, whether a new version exists: GitHub then receives your IP address and your version number. On Windows, the new version, signed by the publisher, installs itself; automatic installation can be turned off in the settings, “General” tab (the check still happens). On Linux, Hibiki only tells you that a new version exists.</li>
+<li>For updates, Hibiki asks GitHub (GitHub, Inc.), shortly after starting and then a few times a day, whether a new version exists: GitHub then receives your IP address and your version number. On Windows, the new version, signed by the publisher, installs itself; automatic installation can be turned off in the settings, “General” tab (the check still happens). On Mac and Linux, Hibiki only tells you that a new version exists.</li>
 <li>For the licence, Hibiki sends Polar the key and your computer’s name on activation, then the key at each check.</li>
 <li>The speech engine is downloaded from GitHub, which receives your IP address.</li>
 </ul>
